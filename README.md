@@ -1,80 +1,87 @@
 # Nexora Telegram Web — Premium Cosmic Edition
 
-Starter Telegram **user client** berbasis browser: Vite + React + TypeScript + `@mtcute/web` (MTProto). UI responsif bertema cosmic, login phone/code/2FA, penyimpanan sesi IndexedDB melalui library, dan deployment static ke Vercel.
+A browser-based Telegram **user client** built with Vite + React + TypeScript and `@mtcute/web` (MTProto). The current revision replaces sample conversations with actual Telegram dialogs, loads actual message history, sends text messages through MTProto, restores an existing session from IndexedDB on refresh, and accepts Telegram links shared from other Android apps through the installed PWA share target.
 
-> Nexora adalah klien pihak ketiga, bukan produk resmi/afiliasi Telegram. Jangan gunakan untuk spam atau aktivitas yang melanggar ketentuan Telegram.
+> Nexora is a third-party client and is not affiliated with Telegram. Use your own Telegram API credentials. Never provide your OTP or 2FA password to anyone other than this client during your own login.
 
-## Penting tentang status proyek
+## Features in this revision
 
-Paket ini sudah berisi fondasi autentikasi MTProto browser dan antarmuka premium. **Daftar chat dan pesan saat ini masih data preview/demo**; sinkronisasi dialog, riwayat pesan, media, update realtime, QR login, dan pengiriman pesan belum dihubungkan ke UI. Jangan menganggap pesan preview terkirim ke Telegram.
+- Phone number + Telegram code + optional 2-step verification login.
+- Session restoration from the same IndexedDB database name used in the previous build: `nexora-telegram-account`.
+- Real Telegram dialog list via `iterDialogs`.
+- Real chat history via `getHistory`.
+- Text sending via `sendText`.
+- Incoming and edited message update listeners.
+- PWA install metadata and Android share target for `t.me` / `telegram.me` links.
+- Paste a Telegram link directly into the sidebar to open a public account, group, channel or invite link.
+- Premium Cosmic UI, dark/light theme, mobile layout.
 
-## 1. Persiapan
+## 1. Configure Telegram API credentials
 
-1. Buat aplikasi Telegram di https://my.telegram.org/apps.
-2. Salin `api_id` dan `api_hash` milikmu.
-3. Salin `.env.example` menjadi `.env`, lalu isi:
-   - `VITE_TELEGRAM_API_ID`
-   - `VITE_TELEGRAM_API_HASH`
-4. Jangan commit file `.env` ke GitHub.
+Create an app at https://my.telegram.org/apps. Add the credentials in Vercel → Project → Settings → Environment Variables:
 
-Catatan: pada aplikasi browser, API ID/hash pada akhirnya dapat terlihat oleh pengguna karena kode berjalan di perangkat mereka. Ini bukan tempat untuk menyimpan token bot, password, atau session string.
+- `VITE_TELEGRAM_API_ID`
+- `VITE_TELEGRAM_API_HASH`
 
-## 2. Jalankan lokal
+Redeploy after changing environment variables. `.env.example` is only a template; Vite/Vercel does not read `.env.example` as an active environment file. For local development, copy it to `.env` and fill the values.
+
+Important: variables prefixed with `VITE_` are bundled into client-side JavaScript and are visible to visitors. Telegram API ID/hash are app credentials, not account session credentials. Never put phone codes, 2FA passwords, bot tokens, or exported session strings in Vercel environment variables or source control.
+
+## 2. Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka URL lokal yang ditampilkan Vite.
+Build locally:
 
-Build:
 ```bash
 npm run build
 npm run preview
 ```
 
-## 3. Deploy ke Vercel
+## 3. Deploy to Vercel
 
-1. Upload seluruh folder proyek ke repository GitHub.
-2. Import repository tersebut di Vercel.
-3. Framework preset: **Vite**.
-4. Build command: `npm run build`.
-5. Output directory: `dist`.
-6. Tambahkan environment variables `VITE_TELEGRAM_API_ID` dan `VITE_TELEGRAM_API_HASH` di Project Settings → Environment Variables.
-7. Deploy ulang setelah menambahkan environment variables.
+- Framework preset: **Vite**
+- Build command: `npm run build`
+- Output directory: `dist`
+- Add both environment variables above for Production and Preview.
+- Deploy again after saving environment variables.
 
-## 4. Keamanan
+The `vercel.json` rewrite sends app routes such as `/share` back to the Vite SPA entry point.
 
-- Login berlangsung langsung di browser melalui MTProto.
-- `@mtcute/web` menggunakan IndexedDB sebagai storage sesi lokal. Jangan menambahkan kode yang mengirim session/auth key ke server.
-- Jangan meminta pengguna mengirim OTP atau password 2FA kepada admin/pemilik website.
-- Gunakan HTTPS (Vercel menyediakannya).
-- Tambahkan logout yang benar dan kebijakan privasi sebelum membuka layanan ke publik.
-- Review Telegram API Terms dan Security Guidelines sebelum distribusi.
+## 4. Use Telegram links from WhatsApp
 
-## 5. Teknologi
+A web app cannot register itself as Android's universal handler for Telegram's `t.me` domain because Nexora does not own that domain. This PWA includes the supported share-target route instead:
 
-- Vite + React + TypeScript
-- `@mtcute/web` untuk MTProto di browser (WebSocket + IndexedDB)
-- Lucide React
-- CSS theme dengan variabel visual terpusat
+1. Open Nexora in Chrome on Android.
+2. Install it using Chrome menu → **Add to Home screen / Install app**.
+3. In WhatsApp, long-press or open a Telegram link, choose **Share**, then choose **Nexora**.
+4. Nexora receives the shared URL and attempts to open the corresponding Telegram public chat or invite link using your signed-in Telegram account.
 
-## 6. Referensi
+You can also copy a `t.me/...` link in WhatsApp and paste it into the "Tempel link t.me dari WhatsApp" field in Nexora.
 
+For automatic interception when the user simply taps `https://t.me/...` inside WhatsApp without using Share, a native Android wrapper/APK with Android intent filters is required. A normal website/PWA cannot take ownership of another company's domain. Even with an APK, Android may show a chooser or require the user to set the app as a preferred link handler.
+
+Supported link intent in this build: public username/chat links, public message links, and invite links accepted by mtcute's `joinChat`. Telegram special links (stickers, proxy, login widgets, bot start parameters, private `t.me/c/...` message routes) may need their own dedicated handling and are not guaranteed to open as a chat.
+
+## 5. Persistence and privacy
+
+- The Telegram authorization key is stored locally by mtcute in browser IndexedDB, using the stable database name `nexora-telegram-account`.
+- Refreshing the page should recreate the client and restore that stored authorization. Clearing site data, changing browser profile, opening a different browser, or logging out removes access to that local session.
+- The web app does not upload the Telegram session to the Nexora/Vercel server.
+- Do not share your browser profile or device while signed in. Use Logout on shared devices.
+
+## 6. Scope / remaining work
+
+This revision makes the inbox, history, and text-send path real; it is not yet a full feature-parity Telegram client. Media upload/download, profile pictures, unread read receipts, folders/archive, contacts screens, stickers/reactions, voice notes, QR login, and full private-link routing remain future work. Voice/video calls are not included.
+
+## References
+
+- mtcute browser client: https://ref.mtcute.dev/modules/_mtcute_web
+- mtcute storage guide: https://mtcute.dev/guide/topics/storage
+- mtcute sign-in: https://mtcute.dev/guide/intro/sign-in
+- mtcute dialogs/history API: https://ref.mtcute.dev/classes/_mtcute_web.index.TelegramClient
+- Chrome PWA navigation: https://developer.chrome.com/docs/capabilities/pwa-navigation-management
 - Telegram API: https://core.telegram.org/api
-- Telegram API Terms: https://core.telegram.org/api/terms
-- Telegram security guidelines: https://core.telegram.org/mtproto/security_guidelines
-- mtcute browser guide: https://mtcute.dev/guide/
-- mtcute sign-in guide: https://mtcute.dev/guide/intro/sign-in
-- mtcute web package: https://ref.mtcute.dev/modules/_mtcute_web
-
-## Roadmap integrasi berikutnya
-
-- Fetch dialogs dan peer list dari MTProto.
-- Load chat history per peer dengan pagination.
-- Send text, edit, delete, reply, reactions.
-- Subscribe updates dan keep UI state synchronized.
-- Media download/upload, thumbnails, voice notes.
-- QR auth, archived folders, contacts, channel/group details.
-- Web Worker untuk memindahkan operasi kriptografi/protokol dari main thread.
