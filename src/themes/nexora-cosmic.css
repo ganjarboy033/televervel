@@ -1,0 +1,86 @@
+/* Nexora Cosmic Theme — Premium Deep Space Glassmorphism */
+
+[data-theme="cosmic"],
+.theme-cosmic {
+  --nx-bg: #050510;
+  --nx-surface: rgba(18, 18, 42, 0.55);
+  --nx-surface-solid: #0f0f24;
+  --nx-border: rgba(139, 92, 246, 0.22);
+  --nx-accent: #8b5cf6;
+  --nx-accent-2: #60a5fa;
+  --nx-text: #f8fafc;
+  --nx-text-muted: #94a3b8;
+  --nx-glow: 0 0 30px rgba(139, 92, 246, 0.25);
+  --nx-radius: 18px;
+  --nx-blur: 20px;
+}
+
+[data-theme="cosmic-light"],
+.theme-cosmic-light {
+  --nx-bg: #f0f4ff;
+  --nx-surface: rgba(255, 255, 255, 0.65);
+  --nx-surface-solid: #ffffff;
+  --nx-border: rgba(139, 92, 246, 0.18);
+  --nx-accent: #7c3aed;
+  --nx-accent-2: #2563eb;
+  --nx-text: #0f172a;
+  --nx-text-muted: #64748b;
+  --nx-glow: 0 0 20px rgba(124, 58, 237, 0.15);
+  --nx-radius: 18px;
+  --nx-blur: 16px;
+}
+
+[data-theme="midnight"] {
+  --nx-bg: #020617;
+  --nx-surface: rgba(15, 23, 42, 0.7);
+  --nx-surface-solid: #0f172a;
+  --nx-border: rgba(56, 189, 248, 0.2);
+  --nx-accent: #38bdf8;
+  --nx-accent-2: #818cf8;
+  --nx-text: #f1f5f9;
+  --nx-text-muted: #64748b;
+  --nx-glow: 0 0 24px rgba(56, 189, 248, 0.2);
+}
+
+[data-theme="aurora"] {
+  --nx-bg: #0a0f1a;
+  --nx-surface: rgba(16, 24, 40, 0.6);
+  --nx-surface-solid: #0f172a;
+  --nx-border: rgba(34, 197, 94, 0.25);
+  --nx-accent: #22c55e;
+  --nx-accent-2: #06b6d4;
+  --nx-text: #f0fdf4;
+  --nx-text-muted: #86efac;
+  --nx-glow: 0 0 28px rgba(34, 197, 94, 0.25);
+}
+
+/* Density variants */
+[data-density="compact"] {
+  --nx-density: 0.85;
+  --nx-radius: 12px;
+}
+
+[data-density="comfortable"] {
+  --nx-density: 1.1;
+  --nx-radius: 20px;
+}
+
+/* Glow intensity */
+[data-glow="low"] {
+  --nx-glow: 0 0 8px rgba(139, 92, 246, 0.15);
+  --nx-particle-opacity: 0.2;
+}
+
+[data-glow="high"] {
+  --nx-glow: 0 0 40px rgba(139, 92, 246, 0.45);
+  --nx-particle-opacity: 0.6;
+}
+
+/* Animation speed */
+[data-anim="slow"] {
+  --nx-anim-speed: 1.5;
+}
+
+[data-anim="fast"] {
+  --nx-anim-speed: 0.7;
+}

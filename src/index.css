@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nx-bg: #0b0b1a;
+  --nx-surface: rgba(18, 18, 42, 0.65);
+  --nx-surface-solid: #12122a;
+  --nx-border: rgba(139, 92, 246, 0.25);
+  --nx-accent: #8b5cf6;
+  --nx-accent-2: #3b82f6;
+  --nx-text: #f1f5f9;
+  --nx-text-muted: #94a3b8;
+  --nx-glow: 0 0 24px rgba(139, 92, 246, 0.35);
+  --nx-radius: 16px;
+  --nx-blur: 16px;
+  --nx-density: 1;
+  --nx-font-scale: 1;
+  --nx-anim-speed: 1;
+  --nx-particle-opacity: 0.4;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Glassmorphism utilities */
+@layer components {
+  .nx-glass {
+    background: var(--nx-surface);
+    backdrop-filter: blur(var(--nx-blur));
+    -webkit-backdrop-filter: blur(var(--nx-blur));
+    border: 1px solid var(--nx-border);
+    box-shadow: var(--nx-glow);
+  }
+
+  .nx-glass-strong {
+    background: rgba(11, 11, 26, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+  }
+
+  .nx-panel {
+    @apply nx-glass rounded-[var(--nx-radius)] overflow-hidden;
+  }
+
+  .nx-btn {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-200
+           bg-gradient-to-r from-cosmic-600 to-blue-600
+           hover:from-cosmic-500 hover:to-blue-500
+           active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .nx-btn-ghost {
+    @apply px-3 py-1.5 rounded-lg transition-colors
+           hover:bg-white/10 active:bg-white/15;
+  }
+
+  .nx-input {
+    @apply w-full px-4 py-2.5 rounded-xl bg-space-800/80 border border-white/10
+           text-white placeholder:text-slate-500
+           focus:outline-none focus:ring-2 focus:ring-cosmic-500/50 focus:border-cosmic-500/50
+           transition-all;
+  }
+
+  .nx-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .nx-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .nx-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 3px;
+  }
+  .nx-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.5);
+  }
+}
+
+/* Particle canvas */
+#nx-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--nx-particle-opacity);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
